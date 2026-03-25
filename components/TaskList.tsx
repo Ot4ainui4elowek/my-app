@@ -1,4 +1,3 @@
-'use client'
 import { Todo } from '@/app/page'
 import styled from 'styled-components'
 import TaskCard from './TaskCard'
@@ -51,18 +50,16 @@ const List = styled.div`
 	flex-direction: column;
 `
 
-type Props = { todos: Todo[] }
+type Props = { todos: Todo[]; date: string }
 
-function TaskList({ todos }: Props) {
+function TaskList({ todos, date }: Props) {
 	const completed = todos.filter(t => t.completed).length
 
 	return (
 		<Wrapper>
 			<Inner>
 				<Header>
-					<Meta>
-						tasks / personal — {new Date().toLocaleDateString('en-GB')}
-					</Meta>
+					<Meta>tasks / personal — {date}</Meta>
 					<Title>Things to do</Title>
 					<Subtitle>
 						{completed} of {todos.length} done. Click any row to toggle status.

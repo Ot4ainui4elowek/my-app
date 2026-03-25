@@ -1,4 +1,5 @@
-import TaskList from '../components/TaskList'
+import Tasks from '@/components/Tasks'
+import { Suspense } from 'react'
 
 export type Todo = {
 	userId: number
@@ -7,16 +8,15 @@ export type Todo = {
 	completed: boolean
 }
 
-async function TasksPage() {
-	const res = await fetch(
-		'https://jsonplaceholder.typicode.com/todos?_limit=10',
-		{
-			cache: 'no-store',
-		},
+function TasksPage() {
+	return (
+		<Suspense
+			fallback={
+				<div style={{ padding: 80, fontFamily: 'Georgia' }}>Loading...</div>
+			}
+		>
+			<Tasks />
+		</Suspense>
 	)
-	const todos: Todo[] = await res.json()
-
-	return <TaskList todos={todos} />
 }
-
 export default TasksPage
